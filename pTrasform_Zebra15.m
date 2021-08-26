@@ -35,7 +35,7 @@ J = Jini;
 
 ut = lapi(u,p);
 
-% numOitr = 600000;
+% numOitr = 6000;
 numOitr =1200000;
 uT = zeros([size(u),numOitr]);
 tic
