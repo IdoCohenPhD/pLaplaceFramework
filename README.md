@@ -5,11 +5,11 @@ by [Ido Cohen](https://idocohen.co.il/) and [Guy Gilboa](https://guygilboa.net.t
 Technion – Israel Institute of Technology. Published in *Signal Processing*, vol. 167, 107281, 2020.
 [Download](https://github.com/IdoCohenPhD/pLaplaceFramework/archive/refs/heads/master.zip)
 
-This MATLAB code implements a **spectral transform based on the $p$-Laplacian
-gradient flow** with $1 < p < 2$. It extends the total-variation (TV) spectral
+This MATLAB code implements a **spectral transform based on the $`p`$-Laplacian
+gradient flow** with $`1 < p < 2`$. It extends the total-variation (TV) spectral
 framework to a whole family of homogeneous operators. An image is decomposed
-into spectral components $\phi(t)$. Each component is localized at a "scale"
-$t$, the decomposition reconstructs the input perfectly, and it supports
+into spectral components $`\phi(t)`$. Each component is localized at a "scale"
+$`t`$, the decomposition reconstructs the input perfectly, and it supports
 spectral filtering: you can keep or remove ranges of scales.
 
 <p align="center"><img src="images/inputs.png" width="600" /></p>
@@ -19,13 +19,13 @@ spectral filtering: you can keep or remove ranges of scales.
 
 ## Method
 
-**1. The $p$-Laplacian flow.** For an image $f$, normalized to zero mean and unit maximum, the code evolves
+**1. The $`p`$-Laplacian flow.** For an image $`f`$, normalized to zero mean and unit maximum, the code evolves
 
 ```math
 u_t = \Delta_p u = \operatorname{div}\!\left(|\nabla u|^{p-2}\,\nabla u\right), \qquad u(0) = f,
 ```
 
-with an explicit forward-Euler scheme. For $1 < p < 2$ the flow reaches its
+with an explicit forward-Euler scheme. For $`1 < p < 2`$ the flow reaches its
 steady state in finite time.
 
 **2. Spectral components.** Let
@@ -34,7 +34,7 @@ steady state in finite time.
 \alpha = \frac{1}{2-p}.
 ```
 
-The spectral component at time $t$ is obtained by a fractional time derivative of order $\alpha + 1$:
+The spectral component at time $`t`$ is obtained by a fractional time derivative of order $`\alpha + 1`$:
 
 ```math
 \phi(t) = \frac{t^{\alpha}}{\Gamma(\alpha+1)}\,\partial_t^{\,\alpha+1} u(t).
@@ -46,7 +46,7 @@ The fractional derivative is computed in the Fourier domain with the Grünwald�
 \widehat{\partial_t^{\,\alpha+1}}[k] = \left(\frac{1 - e^{2\pi i k / N}}{\Delta t}\right)^{\alpha+1},
 ```
 
-applied to a mirrored (even) extension of $u(t)$ to reduce boundary effects.
+applied to a mirrored (even) extension of $`u(t)`$ to reduce boundary effects.
 
 **3. Reconstruction.** The image is recovered by integrating all components:
 
@@ -60,28 +60,28 @@ f = \int_0^{\infty} \phi(t)\, dt .
 S(t) = \bigl|\langle \phi(t), f \rangle\bigr| ,
 ```
 
-and a filtered image is obtained by integrating $\phi(t)$ over a band of scales:
+and a filtered image is obtained by integrating $`\phi(t)`$ over a band of scales:
 
 ```math
 f_{[t_1, t_2]} = \int_{t_1}^{t_2} \phi(t)\, dt .
 ```
 
-The scripts use four bands: $0$–$1.5\%$, $1.5$–$7.5\%$, $7.5$–$20\%$ and
-$20$–$100\%$ of the maximal time.
+The scripts use four bands: $`0\%-1.5\%`$, $`1.5\%-7.5\%`$, $`7.5\%-20\%`$ and
+$`20\%-100\%`$ of the maximal time.
 
-For $p \to 1$ the transform approaches the TV spectral framework of Gilboa
-(2014), where $\alpha = 1$. The $p = 1.01$ scripts approximate that case, and
+For $`p \to 1`$ the transform approaches the TV spectral framework of Gilboa
+(2014), where $`\alpha = 1`$. The $`p = 1.01`$ scripts approximate that case, and
 `SpecTV_grayscale/` gives the exact TV version for comparison.
 
 ---
 
 ## Results
 
-Spectrum $|S(t)|$ of the **zebra** image for $p = 1.01$, colored by the four filtering bands:
+Spectrum $`|S(t)|`$ of the **zebra** image for $`p = 1.01`$, colored by the four filtering bands:
 
 <p align="center"><img src="images/spectrum_zebra_p1.01.png" width="700" /></p>
 
-Spectrum $|S(t)|$ of the **brain** image for $p = 1.01$:
+Spectrum $`|S(t)|`$ of the **brain** image for $`p = 1.01`$:
 
 <p align="center"><img src="images/spectrum_pet_p1.01.png" width="700" /></p>
 
@@ -119,9 +119,9 @@ Notes on the variants:
 
 - **Discrete operator.** `lapi.m` follows *"Stable Explicit p-Laplacian Flows based on Nonlinear Eigenvalue Analysis"*.
 - **Adaptive time step.** `pTrasform_Zebra15adaptive.m` sets the step at each iteration to
-  $\Delta t = -\delta\,\langle u_t, u\rangle / \lVert u_t\rVert^2$.
+  $`\Delta t = -\delta\,\langle u_t, u\rangle / \lVert u_t\rVert^2`$.
 - **Normalized flow.** The `*Normalized.m` scripts evolve
-  $u_t = \Delta_p u \,/\, \lVert \nabla u \rVert_p^{\,p-1}$ and use $\alpha = 1$.
+  $`u_t = \Delta_p u \,/\, \lVert \nabla u \rVert_p^{\,p-1}`$ and use $`\alpha = 1`$.
 
 ## Run algorithm
 
@@ -138,16 +138,16 @@ pTrasform_Zebra101
 cd SpecTV_grayscale; demo_specTV_grayscale
 ```
 
-Each script shows $u$ and $u_t$ while the flow evolves. It then plots the
-reconstruction, the residual $f - \int \phi\,dt$, the four filtered bands and
-the spectrum $|S(t)|$.
+Each script shows $`u`$ and $`u_t`$ while the flow evolves. It then plots the
+reconstruction, the residual $`f - \int \phi\,dt`$, the four filtered bands and
+the spectrum $`|S(t)|`$.
 
 Main parameters, set at the top of each script:
 
 | Parameter | Meaning |
 |-----------|---------|
-| `p` | Exponent $p$ of the $p$-Laplacian, with $1 < p < 2$. |
-| `dt` | Time step $\Delta t$ of the explicit scheme. It must be small for stability. |
+| `p` | Exponent $`p`$ of the $`p`$-Laplacian, with $`1 < p < 2`$. |
+| `dt` | Time step $`\Delta t`$ of the explicit scheme. It must be small for stability. |
 | `numOitr` | Number of flow iterations. |
 | `N` | Temporal averaging factor applied to the stored evolution before differentiation. |
 | `imresize(f, s)` | Downscaling factor of the input image. |
@@ -155,9 +155,9 @@ Main parameters, set at the top of each script:
 
 ## Runtime & memory
 
-The scripts store the full evolution $u(x,t)$ in memory before computing the
+The scripts store the full evolution $`u(x,t)`$ in memory before computing the
 fractional derivative. With the default settings this is very large. For
-example, the $64 \times 90$ zebra image over $1.2 \times 10^6$ iterations needs
+example, the $`64 \times 90`$ zebra image over $`1.2 \times 10^6`$ iterations needs
 about **55 GB** in double precision.
 
 To try the code on an ordinary machine, reduce `numOitr` or the image size, or
