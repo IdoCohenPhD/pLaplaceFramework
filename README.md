@@ -1,4 +1,4 @@
-# pLaplaceFramework
+# $p$ Homogeneous Spectra
 
 Code repository for **["Introducing the p-Laplacian spectra"](https://doi.org/10.1016/j.sigpro.2019.107281)**
 by [Ido Cohen](https://idocohen.co.il/) and [Guy Gilboa](https://guygilboa.net.technion.ac.il/),
