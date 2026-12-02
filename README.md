@@ -22,7 +22,7 @@ spectral filtering: you can keep or remove ranges of scales.
 **1. The $`p`$-Laplacian flow.** For an image $`f`$, normalized to zero mean and unit maximum, the code evolves
 
 ```math
-u_t = \Delta_p u = \operatorname{div}\!\left(|\nabla u|^{p-2}\,\nabla u\right), \qquad u(0) = f,
+u_t = \Delta_p u = \mathrm{div}\!\left(|\nabla u|^{p-2}\,\nabla u\right), \qquad u(0) = f,
 ```
 
 with an explicit forward-Euler scheme. For $`1 < p < 2`$ the flow reaches its
